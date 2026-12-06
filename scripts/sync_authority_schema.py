@@ -19,11 +19,10 @@ REQUIRED = (
     "index.html",
     "forrasok/index.html",
     "hirek/index.html",
-    "gdpr-ai-trust.html",
     "bmi-community-trust.html",
     "intezmenyek/becsi-szelet/index.html",
 )
-PROTECTED_STANDALONE = "docs/knowledge-governance.html"
+PROTECTED_STANDALONE = {"docs/knowledge-governance.html", "gdpr-ai-trust.html"}
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -70,11 +69,18 @@ def main() -> None:
         "Missing canonical authority blocks on primary pages: "
         + repr(set(REQUIRED) - marked)
     )
-    assert len(marked) >= 35, f"Unexpected marked page coverage ({len(marked)})"
-    standalone = (ROOT / PROTECTED_STANDALONE).read_text(encoding="utf-8")
-    assert START not in standalone and END not in standalone, (
-        "A standalone policy WebPage must not be injected with the entire institutional graph"
+    # Keep the original full graph on the 12 relevant ecosystem, press
+    # and institution routes, but never inject it into the 29 member profiles
+    # or the two standalone policy documents.
+    assert len(marked) == 12, f"Unexpected marked federation page coverage ({len(marked)})"
+    assert not any(path.startswith("tagszervezetek/") for path in marked), (
+        "Member profiles must retain only their page-local entity and breadcrumbs"
     )
+    for relative in PROTECTED_STANDALONE:
+        standalone = (ROOT / relative).read_text(encoding="utf-8")
+        assert START not in standalone and END not in standalone, (
+            f"{relative}: a standalone policy must carry only its own WebPage entity"
+        )
     if drift and not args.write:
         raise AssertionError(
             "Authority graph drift; regenerate marked pages on a review branch "

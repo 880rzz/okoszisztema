@@ -15,8 +15,8 @@ const membersLink='https://www.kozpontiszovetseg.at/tagszervezetek';
 // these are not member associations and are not assigned by name similarity.
 const federationOrgIds=new Set(['kozponti-szovetseg','becsi-magyar-iskola','vipach']);
 const localRoot=widgets[0].dataset.root||'';
-let crosswalk={},memberSources={},programCandidates=[],verifiedMemberEvents=[],events=[],dataSource='',generatedAt='',lastError='',loaded=false,mappingAvailable=false;
-const sourceUrl='https://www.diaszporaterkep.hu/';
+let crosswalk={},memberSources={},programCandidates=[],verifiedMemberEvents=[],events=[],dataSource='',generatedAt='',loaded=false,mappingAvailable=false;
+const eventKey=e=>[e.organizerId,safeUrl(e.sourceUrl),Date.parse(e.startDate)].join('|');
 const windowEnd=()=>{const d=new Date();d.setMonth(d.getMonth()+2);return d.getTime()};
 const endAt=e=>{
  const v=String(e.endDate||'');
@@ -27,63 +27,70 @@ const endAt=e=>{
 const ongoing=e=>Date.parse(e.startDate)<Date.now()&&endAt(e)>=Date.now();
 async function request(url){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),3500);
- try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.events))throw Error('Invalid event payload');return j}
+ try{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.events))throw Error('Invalid event payload');return j}
  finally{clearTimeout(timer)}
 }
 async function load(){
- let payload=null;
- programCandidates=[];verifiedMemberEvents=[];memberSources={};
+ let payload=null,nextSource='';
+ let nextCrosswalk={},nextMembers={},nextCandidates=[],nextVerified=[],nextMappingAvailable=false;
  try{
   const m=await fetch(localRoot+'member-event-map.json',{cache:'no-store'});if(!m.ok)throw Error('Mapping unavailable');
-  const mapping=await m.json();crosswalk=mapping.memberToDorappId||{};mappingAvailable=Object.keys(crosswalk).length===29;
- }catch(e){crosswalk={};mappingAvailable=false;lastError=String(e.message||e)}
+  const mapping=await m.json();nextCrosswalk=mapping.memberToDorappId||{};nextMappingAvailable=Object.keys(nextCrosswalk).length===29;
+ }catch{ /* Missing organizer mapping: no guessed associations. */ }
  try{
   const r=await fetch(localRoot+'data/member-programs.json',{cache:'no-store'});
   if(!r.ok)throw Error('Member program registry HTTP '+r.status);
   const registry=await r.json();
   if(registry.schemaVersion!==1||registry.sourceRepository!=='880rzz/okoszisztema'||!Array.isArray(registry.programCandidates)||!Array.isArray(registry.verifiedEvents))throw Error('Invalid member registry');
-  programCandidates=registry.programCandidates.filter(p=>p&&p.status==='date-unverified'&&crosswalk[p.memberId]===p.organizerId&&p.title&&safeUrl(p.sourceUrl));
-  verifiedMemberEvents=registry.verifiedEvents.filter(e=>e&&e.verificationStatus==='verified'&&clean(e)&&Object.values(crosswalk).includes(e.organizerId));
- }catch(e){lastError=String(e.message||e)}
+  nextCandidates=registry.programCandidates.filter(p=>p&&p.status==='date-unverified'&&nextCrosswalk[p.memberId]===p.organizerId&&p.title&&safeUrl(p.sourceUrl));
+  nextVerified=registry.verifiedEvents.filter(e=>e&&e.verificationStatus==='verified'&&clean(e)&&Object.values(nextCrosswalk).includes(e.organizerId));
+ }catch{ /* Separate optional source; continue with available data. */ }
  try{
   const r=await fetch(localRoot+'data/member-event-sources.json',{cache:'no-store'});
   if(!r.ok)throw Error('Member source registry unavailable');
   const registry=await r.json();
   if(registry.schemaVersion!==1||registry.sourceRepository!=='880rzz/okoszisztema'||!Array.isArray(registry.members)||registry.members.length!==29)throw Error('Invalid member source registry');
   for(const row of registry.members){
-   if(crosswalk[row.memberId]!==row.organizerId||!Array.isArray(row.calendarSources))throw Error('Source membership crosswalk mismatch');
-   memberSources[row.memberId]=row.calendarSources;
+   if(nextCrosswalk[row.memberId]!==row.organizerId||!Array.isArray(row.calendarSources))throw Error('Source membership crosswalk mismatch');
+   nextMembers[row.memberId]={calendarSources:row.calendarSources,name:row.name};
   }
- }catch(e){memberSources={};lastError=String(e.message||e)}
- for(const url of endpoints){try{payload=await request(url);dataSource='live';break}catch(e){lastError=String(e.message||e)}}
+ }catch{nextMembers={}}
+ for(const url of endpoints){try{payload=await request(url);nextSource='live';break}catch{ /* Separate optional source; continue with available data. */ }}
  if(!payload){try{
   const cached=await request(localRoot+'data/austria-events-snapshot.json');
   const timestamp=Date.parse(cached.generatedAt||'');
   if(!Number.isFinite(timestamp)||Date.now()-timestamp>7*86400000||timestamp-Date.now()>12*3600000)throw Error('A tartalék naptár régi vagy dátuma hibás');
-  payload=cached;dataSource='snapshot';
- }catch(e){lastError=String(e.message||e)}}
+  payload=cached;nextSource='snapshot';
+ }catch{ /* Separate optional source; continue with available data. */ }}
+ // Refreshes are atomic: a failed request cannot retain old events or label them as live.
+ events=[];
+ crosswalk=nextCrosswalk;memberSources=nextMembers;programCandidates=nextCandidates;verifiedMemberEvents=nextVerified;mappingAvailable=nextMappingAvailable;
+ dataSource=nextSource;
+ generatedAt=payload?.generatedAt||'';
  if(payload){
  const ids=new Set(),entries=new Map;
  for(const e of payload.events.filter(clean)){
   if(ids.has(e.id))continue;ids.add(e.id);
   if(endAt(e)<Date.now()-60*60*1000||Date.parse(e.startDate)>windowEnd())continue;
   // Identical verified source, organizer and start time is the same event.
-  const key=[e.organizerId,e.sourceUrl,e.startDate].join('|');
+  const key=eventKey(e);
   const previous=entries.get(key);
   if(!previous||String(e.name).length>String(previous.name).length)entries.set(key,e);
  }
  events=[...entries.values()].sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));
- generatedAt=payload.generatedAt||'';
 }
- // The association registry overrides a mirrored DORAPP event with the same ID.
- const localIds=new Set(verifiedMemberEvents.map(e=>e.id));
- events=events.filter(e=>!localIds.has(e.id));
- events.push(...verifiedMemberEvents.filter(e=>endAt(e)>=Date.now()-60*60*1000&&Date.parse(e.startDate)<=windowEnd()));
+ // Prefer the local registry for the same ID or verified source, organizer and instant.
+ const currentLocal=verifiedMemberEvents.filter(e=>endAt(e)>=Date.now()-60*60*1000&&Date.parse(e.startDate)<=windowEnd());
+ const localIds=new Set(currentLocal.map(e=>e.id));
+ const localKeys=new Set(currentLocal.map(eventKey));
+ events=events.filter(e=>!localIds.has(e.id)&&!localKeys.has(eventKey(e)));
+ events.push(...currentLocal);
  events.sort((a,b)=>new Date(a.startDate)-new Date(b.startDate));
  loaded=true;renderAll();
 }
 function card(e,memberOf){
- const who=e.organizer||'Szervező az eredeti forrásban';
+ const memberSlug=Object.keys(crosswalk).find(slug=>crosswalk[slug]===e.organizerId);
+ const who=e.organizer||memberSources[memberSlug]?.name||'Szervező az eredeti forrásban';
  const parts=[e.city,e.venue].filter(Boolean);
  const member=memberOf.has(e.organizerId);
  return '<article class="calendar-event">'+(member?'<div class="calendar-member">Tagszervezeti esemény</div>':'')+(ongoing(e)?'<div class="calendar-ongoing">Folyamatban</div>':'')+
@@ -129,7 +136,7 @@ function render(w){
  // Source provenance is distinct from verified event ingestion.
  // Facebook/Instagram links are links only: no trackers, embeds or scraping.
  let socialNode=w.querySelector('.calendar-social-source');
- const sources=memberId?(memberSources[memberId]||[]):[];
+ const sources=memberId?(memberSources[memberId]?.calendarSources||[]):[];
  if(memberId&&!socialNode){
   socialNode=document.createElement('section');socialNode.className='calendar-social-source';
   socialNode.setAttribute('aria-label','Tagszervezeti programforrások');
@@ -170,14 +177,14 @@ function render(w){
    }
   }
  }
- if(empty){empty.hidden=filter.length>0;empty.textContent=!loaded?'Naptár betöltése…':!events.length&&!dataSource?'A naptár most nem érhető el. A szervezők hivatalos oldalain ellenőrizhetők a programok.':memberId&&!mappingAvailable?'A tagszervezeti esemény-hozzárendelés jelenleg nem érhető el; a naptár nem tekinthető teljesnek.':memberId?'Ehhez a tagegyesülethez jelenleg nincs külön azonosított, forrásellenőrzött közelgő program a DORAPP naptárában.':'Nincs a szűrésnek megfelelő, forrásellenőrzött közelgő esemény.'}
+ if(empty){empty.hidden=filter.length>0;empty.textContent=!loaded?'Naptár betöltése…':!events.length&&!dataSource?'A naptár most nem érhető el. A szervezők hivatalos oldalain ellenőrizhetők a programok.':memberId&&!mappingAvailable?'A tagszervezeti esemény-hozzárendelés jelenleg nem érhető el; a naptár nem tekinthető teljesnek.':memberId?'Ehhez a tagegyesülethez jelenleg nincs a szűrésnek megfelelő, forrásellenőrzött közelgő program a beolvasható forrásokban.':'Nincs a szűrésnek megfelelő, forrásellenőrzött közelgő esemény.'}
  if(dataSource){const status=dataSource==='live'?'Friss DORAPP-forrás':'Mentett naptáradat (a friss DORAPP-forrás nem érhető el)';
  const when=generatedAt&&Number.isFinite(Date.parse(generatedAt))?' · forrás frissítve: '+formatDate(generatedAt):'';
  health.textContent=status+when+(memberId&&!mappingAvailable?' · Figyelem: a tagszervezeti hozzárendelés nem érhető el':'')+' · '+filter.length+' megjeleníthető '+(!memberId&&scope==='all'?'ausztriai':!memberId&&scope==='federation'?'tagszervezeti és intézményi':'tagszervezeti')+' program a következő két hónapban';
- }else health.textContent='A DORAPP naptáradatok jelenleg nem tölthetők be.';
+ }else health.textContent='A Diaszpóra Térkép friss eseményadatai nem érhetők el. '+(events.length?'A betöltött tagszervezeti regiszter korlátozott adatai láthatók.':'A szervezők hivatalos oldalain ellenőrizhetők a programok.');
 }
 function renderAll(){widgets.forEach(render)}
 widgets.forEach(w=>{w.querySelectorAll('[data-calendar-search],[data-calendar-scope]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>render(w)))});
 load();
-setInterval(()=>{if(!document.hidden)load()},30*60*1000);
+setInterval(()=>!document.hidden?load():undefined,30*60*1000);
 })();

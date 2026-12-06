@@ -7,6 +7,7 @@ from html import unescape
 from pathlib import Path
 import json
 import re
+import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://okoszisztema.kozpontiszovetseg.at/"
@@ -89,6 +90,7 @@ def main():
     assert "federationOrgIds" in calendar
     assert "86400000" in calendar and "7*86400000" in calendar
     assert calendar.index("for(const url of endpoints)")<calendar.index("data/austria-events-snapshot.json")
+    subprocess.run(["node", str(ROOT / "scripts/test_member_calendar.js")], check=True)
     print(f"PASS: {len(approved)} member press profiles, {len(member_items)} member articles, "
           f"{len(rows)} archive articles, {snapshot['count']} source-backed Austrian events")
 
