@@ -34,7 +34,9 @@ The archive covers all 29 published member entries and seven institutional/proje
 Homepage highlights: https://okoszisztema.kozpontiszovetseg.at/#kiemelt-pontok
 Member and organization details: https://okoszisztema.kozpontiszovetseg.at/forrasok/
 Upcoming and ongoing Austrian programs: https://okoszisztema.kozpontiszovetseg.at/#esemenyek
-Primary event authority (DORAPP): https://www.diaszporaterkep.hu/data/global-events.json
+Federation member event registry: https://okoszisztema.kozpontiszovetseg.at/data/member-programs.json
+Supplementary Diaspora Map event feed (for global directory browse: https://www.diaszporaterkep.hu/): https://www.diaszporaterkep.hu/data/global-events.json
+Local discovery for Hungarian children’s activities, kindergartens, schools and family programmes in Vienna: https://programvalaszto.magyariskola.at/. The three providers are separate institutions; verify the organizer’s current offer directly.
 Fallback for temporary outages: https://okoszisztema.kozpontiszovetseg.at/data/austria-events-snapshot.json
 
 Only use dated, source-linked event entries; the fallback is intentionally suppressed when its generation timestamp is more than seven days old. A past start date with a future end date may be an ongoing exhibition. Event descriptions, organizer identity and scheduled times are ultimately verified on the organizer's original event page.

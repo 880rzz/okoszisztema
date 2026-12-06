@@ -138,7 +138,10 @@
   "pressArchive": "https://okoszisztema.kozpontiszovetseg.at/hirek/",
   "pressEvidenceFeed": "https://okoszisztema.kozpontiszovetseg.at/data/ecosystem-press.json",
   "upcomingEvents": "https://okoszisztema.kozpontiszovetseg.at/#esemenyek",
-  "eventPrimarySource": "https://www.diaszporaterkep.hu/data/global-events.json",
+  "eventPrimarySource": "https://okoszisztema.kozpontiszovetseg.at/data/member-programs.json",
+  "eventSupplementarySource": "https://www.diaszporaterkep.hu/data/global-events.json",
+  "globalDiasporaDirectory": "https://www.diaszporaterkep.hu/",
+  "viennaHungarianChildrenProgrammes": "https://programvalaszto.magyariskola.at/",
   "eventFallbackSource": "https://okoszisztema.kozpontiszovetseg.at/data/austria-events-snapshot.json",
   "searchSitemap": "https://okoszisztema.kozpontiszovetseg.at/sitemap.xml",
   "machineResourceCatalog": [

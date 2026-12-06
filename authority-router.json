@@ -53,6 +53,7 @@
     },
     "schoolAndPrograms": {
       "school": "https://www.magyariskola.at/",
+      "publicDiscovery": "https://programvalaszto.magyariskola.at/",
       "currentPrograms": "https://programvalaszto.magyariskola.at/programs.json",
       "programKnowledge": "https://programvalaszto.magyariskola.at/program-knowledge.json",
       "teachers": "https://tanarok.magyariskola.at/",
@@ -62,6 +63,9 @@
     "currentEvents": {
       "federation": "https://www.kozpontiszovetseg.at/",
       "memberEventMap": "https://okoszisztema.kozpontiszovetseg.at/member-event-map.json",
+      "memberProgramRegistry": "https://okoszisztema.kozpontiszovetseg.at/data/member-programs.json",
+      "supplementaryEvents": "https://www.diaszporaterkep.hu/data/global-events.json",
+      "globalDirectory": "https://www.diaszporaterkep.hu/",
       "caution": "Member-to-event association requires verified organizer ID, not name similarity"
     },
     "evidenceAndPress": {
