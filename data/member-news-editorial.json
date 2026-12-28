@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policy": "Editorial one-sentence factual summaries after direct publisher-source inspection; not copied excerpts. Each exact URL and identity association must already be curated in the first-party federation evidence.",
-  "verifiedAt": "2026-11-19",
+  "verifiedAt": "2026-12-28",
   "items": [
     {
       "url": "https://www.kozpontiszovetseg.at/post/salzung-magyar-nap-mozarteum-koncert-rajzfilmunnep-salzburg-2026",
@@ -136,6 +136,84 @@
       "url": "https://rolunk.at/nepcsoportunk/egy-szinpadon-a-vilag-magyarjai-minden-magyarok-tanca-a-tanchaztalalkozon/",
       "summary": "A Napraforgók és más ausztriai magyar táncosok Budapesten a Minden Magyarok Tánca közös produkciójában szerepeltek.",
       "sourceVerifiedAt": "2026-10-18"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3256313/",
+      "summary": "A Femspace grazi csoportja 2024 májusára Vibók Ildivel családi programot, júniusára pedig Csányi Sándor színházi estjét hirdette meg.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2024-05-08"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3201515/",
+      "summary": "A tudósítás a felső-ausztriai kultúregyesület 55. évfordulójára és a hétvégi magyar óvoda és iskola korábban elmaradt jubileumára 2023. április 15-re meghirdetett linzi ünnepséget mutatja be.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2023-04-03"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3200228/",
+      "summary": "Az Ausztriai Magyar Kutatóintézet 2023 márciusában megjelent tanulmánykötete 16 írásban vizsgálja Burgenland történetét és népcsoportjainak kulturális kapcsolatait.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2023-03-24"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3034569/",
+      "summary": "A Femspace 2020. február 12-i bécsi foglalkozásán Benyó Erzsébet népmesék segítségével beszélgetett a résztvevőkkel az örökölt életmintákról.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2020-02-13"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3262490/",
+      "summary": "Az ORF 2024 júniusában a Bornemisza Péter Társaság régi bécsi bérleménye miatt kialakult jogvitáról és az egyesület akkori kulturális küldetéséről számolt be.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2024-06-24"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3336275/",
+      "summary": "A Központi Szövetség 2025-ös munkáját, köztük a Kufstein-konferenciát és a magyar iskolát értékelő ORF-cikk ismertette a tagegyesületek 2026 eleji jubileumi és megemlékezési terveit.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2026-01-03"
+    },
+    {
+      "url": "https://rolunk.at/magazin/ket-orszag-kozott-egy-kozossegert/",
+      "summary": "A Rólunk portréja Németh Beáta sport- és közösségszervező munkáját, az Írottkő-hegyi futóverseny újjáélesztését és a magyar–osztrák natúrparki együttműködést mutatja be.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2026-01-05"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3346857/",
+      "summary": "A 2026. március 22-i Magyar Magazin az alsóőri március 15-i megemlékezésről és a fennállásának századik évfordulóját ünneplő Bécsi Magyar Iskolaegyesület oktatási munkájáról szólt.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2026-03-22"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3322469/",
+      "summary": "A bécsi Kaláka Klub 2025 szeptemberében a magyar nagykövetségen tartott jubileumi konferenciát a kisebbségi közösségek, a nyelv és a kultúra megőrzéséről.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2025-09-19"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3307647/",
+      "summary": "A welsi hétvégi magyar óvoda és iskola 2025. május 24-én ünnepelte negyedszázados jubileumát egykori és jelenlegi tanulók, szülők és vendégek részvételével.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2025-05-31"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3189913/",
+      "summary": "A Femspace 2023 januárjában ismertette a bécsi magyar nőknek szóló közösségi programok és a határokon átívelő mentorprogram folytatásának terveit.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2023-01-11"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3179229/",
+      "summary": "Az Innsbrucki Magyar Egyetemisták és Akadémikusok Szövetsége 2022. október 21-én az innsbrucki Magyarházban rendezett megemlékezést 1956 hőseiről és áldozatairól.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2022-10-23"
+    },
+    {
+      "url": "https://volksgruppen.orf.at/v2/magyarok/stories/2694653/",
+      "summary": "A korabeli ORF-hír a Szent István Egylet 2015. február 14-re meghirdetett, a bécsi magyar nagykövetségen tartandó jótékonysági bálját és az egylet támogatási céljait ismertette.",
+      "sourceVerifiedAt": "2026-12-28",
+      "date": "2015-02-14"
     }
   ]
 }

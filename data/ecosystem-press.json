@@ -768,12 +768,13 @@
       "memberNames": [
         "Alsóőri Magyar Kultúr- és Táncegyesület"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A 2026. március 22-i Magyar Magazin az alsóőri március 15-i megemlékezésről és a fennállásának századik évfordulóját ünneplő Bécsi Magyar Iskolaegyesület oktatási munkájáról szólt.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -971,6 +972,33 @@
       "sortKey": "2026-01-063"
     },
     {
+      "id": "press-53762e63",
+      "url": "https://rolunk.at/magazin/ket-orszag-kozott-egy-kozossegert/",
+      "title": "Két ország között egy közösségért",
+      "publisher": "Rólunk.at",
+      "date": "2026-01-05",
+      "memberIds": [
+        "irottko-sportegyesulet"
+      ],
+      "memberNames": [
+        "Írottkő Sportegyesület"
+      ],
+      "summary": "A Rólunk portréja Németh Beáta sport- és közösségszervező munkáját, az Írottkő-hegyi futóverseny újjáélesztését és a magyar–osztrák natúrparki együttműködést mutatja be.",
+      "summaryType": "editorial-summary",
+      "evidenceSources": [
+        "member-organizations.json"
+      ],
+      "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
+      "institutionIds": [],
+      "institutionNames": [],
+      "pressEvidenceRefs": [
+        "data/member-news.json"
+      ],
+      "year": "2026",
+      "sortKey": "2026-01-053"
+    },
+    {
       "id": "press-26ecef22",
       "url": "https://volksgruppen.orf.at/magyarok/stories/3336275/",
       "title": "Erős jelenlét 2026-ban is",
@@ -982,12 +1010,13 @@
       "memberNames": [
         "Ausztriai Magyar Kutatóintézet"
       ],
-      "summary": "Az ORF összegezte a Központi Szövetség 2025-ös programjait és 2026-os terveit, köztük az iskola, a sajtó és a fotóklub munkáját.",
+      "summary": "A Központi Szövetség 2025-ös munkáját, köztük a Kufstein-konferenciát és a magyar iskolát értékelő ORF-cikk ismertette a tagegyesületek 2026 eleji jubileumi és megemlékezési terveit.",
       "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [
         "becsi-magyar-iskola",
         "becsi-szelet",
@@ -1044,32 +1073,6 @@
       "url": "https://www.askoe-burgenland.at/de/boxnewsshow5-lac-geschriebenstein6",
       "title": "LAC Geschriebenstein – Grenzenloses Erlebnis am Geschriebenstein",
       "publisher": "ASKÖ Burgenland",
-      "date": "2026",
-      "memberIds": [
-        "irottko-sportegyesulet"
-      ],
-      "memberNames": [
-        "Írottkő Sportegyesület"
-      ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
-      "evidenceSources": [
-        "member-organizations.json"
-      ],
-      "approval": "curated-source-evidence",
-      "institutionIds": [],
-      "institutionNames": [],
-      "pressEvidenceRefs": [
-        "data/member-news.json"
-      ],
-      "year": "2026",
-      "sortKey": "2026-00-001"
-    },
-    {
-      "id": "press-53762e63",
-      "url": "https://rolunk.at/magazin/ket-orszag-kozott-egy-kozossegert/",
-      "title": "Két ország között egy közösségért",
-      "publisher": "Rólunk.at",
       "date": "2026",
       "memberIds": [
         "irottko-sportegyesulet"
@@ -1397,12 +1400,13 @@
       "memberNames": [
         "Kaláka Club"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A bécsi Kaláka Klub 2025 szeptemberében a magyar nagykövetségen tartott jubileumi konferenciát a kisebbségi közösségek, a nyelv és a kultúra megőrzéséről.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -1580,12 +1584,13 @@
       "memberNames": [
         "Felső-Ausztriai Hétvégi Magyar Óvoda és Iskola"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A welsi hétvégi magyar óvoda és iskola 2025. május 24-én ünnepelte negyedszázados jubileumát egykori és jelenlegi tanulók, szülők és vendégek részvételével.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -2226,13 +2231,14 @@
       "memberNames": [
         "Bornemisza Péter Társaság"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "Az ORF 2024 júniusában a Bornemisza Péter Társaság régi bécsi bérleménye miatt kialakult jogvitáról és az egyesület akkori kulturális küldetéséről számolt be.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json",
         "member-press-evidence.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -2306,12 +2312,13 @@
       "memberNames": [
         "Lean in Femspace Külföldön újrakezdő magyar nők egyesülete"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A Femspace grazi csoportja 2024 májusára Vibók Ildivel családi programot, júniusára pedig Csányi Sándor színházi estjét hirdette meg.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -2677,12 +2684,13 @@
       "memberNames": [
         "Felső-Ausztriai Magyarok Kultúregyesülete"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A tudósítás a felső-ausztriai kultúregyesület 55. évfordulójára és a hétvégi magyar óvoda és iskola korábban elmaradt jubileumára 2023. április 15-re meghirdetett linzi ünnepséget mutatja be.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -2732,12 +2740,13 @@
       "memberNames": [
         "Ausztriai Magyar Kutatóintézet"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "Az Ausztriai Magyar Kutatóintézet 2023 márciusában megjelent tanulmánykötete 16 írásban vizsgálja Burgenland történetét és népcsoportjainak kulturális kapcsolatait.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -2751,26 +2760,27 @@
       "url": "https://volksgruppen.orf.at/magyarok/stories/3189913/",
       "title": "Újdonságok a Femspace idei naptárában",
       "publisher": "ORF Magyarok",
-      "date": "2023-01",
+      "date": "2023-01-11",
       "memberIds": [
         "lean-in-femspace"
       ],
       "memberNames": [
         "Lean in Femspace Külföldön újrakezdő magyar nők egyesülete"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A Femspace 2023 januárjában ismertette a bécsi magyar nőknek szóló közösségi programok és a határokon átívelő mentorprogram folytatásának terveit.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-press-evidence.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
         "data/member-news.json"
       ],
       "year": "2023",
-      "sortKey": "2023-01-002"
+      "sortKey": "2023-01-113"
     },
     {
       "id": "press-b879f732",
@@ -2865,13 +2875,14 @@
         "IMEASZ - Innsbrucki Magyar Egyetemisták és Akadémikusok Szövetsége",
         "Magyarház - Innsbrucki Magyar Diákotthon és Kultúrcentrum Egyesület"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "Az Innsbrucki Magyar Egyetemisták és Akadémikusok Szövetsége 2022. október 21-én az innsbrucki Magyarházban rendezett megemlékezést 1956 hőseiről és áldozatairól.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json",
         "member-press-evidence.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -3310,13 +3321,14 @@
       "memberNames": [
         "Lean in Femspace Külföldön újrakezdő magyar nők egyesülete"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A Femspace 2020. február 12-i bécsi foglalkozásán Benyó Erzsébet népmesék segítségével beszélgetett a résztvevőkkel az örökölt életmintákról.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json",
         "member-press-evidence.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
@@ -3568,27 +3580,28 @@
       "url": "https://volksgruppen.orf.at/v2/magyarok/stories/2694653/",
       "title": "Szent István bál Bécsben",
       "publisher": "ORF Magyarok",
-      "date": "2015",
+      "date": "2015-02-14",
       "memberIds": [
         "szent-istvan-egylet"
       ],
       "memberNames": [
         "Szent István Egylet"
       ],
-      "summary": "A hivatkozást a Központi Szövetség tagszervezeti sajtóforrásai között tartjuk nyilván. A cikk részletei az eredeti médiumban olvashatók.",
-      "summaryType": "source-context",
+      "summary": "A korabeli ORF-hír a Szent István Egylet 2015. február 14-re meghirdetett, a bécsi magyar nagykövetségen tartandó jótékonysági bálját és az egylet támogatási céljait ismertette.",
+      "summaryType": "editorial-summary",
       "evidenceSources": [
         "member-organizations.json",
         "member-press-evidence.json"
       ],
       "approval": "curated-source-evidence",
+      "summaryVerifiedAt": "2026-12-28",
       "institutionIds": [],
       "institutionNames": [],
       "pressEvidenceRefs": [
         "data/member-news.json"
       ],
       "year": "2015",
-      "sortKey": "2015-00-001"
+      "sortKey": "2015-02-143"
     },
     {
       "id": "press-inst-191498c1",
