@@ -96,7 +96,7 @@ A technikai és kutatási fájlok háttérforrások, nem a fő felhasználói na
 - Tagság kanonikus forrása: `member-organizations.json` és a Központi Szövetség hivatalos tagszervezeti oldala; a DORAPP további forrásként szolgál, nem írja felül a tagságot.
 - A `member-event-map.json` 29 forrásazonosított DORAPP szervezeti azonosítót tart nyilván, és minden párosítás mögött a Központi Szövetség hivatalos tagsági forrása áll.
 - A `member-calendar.js` böngészőből, olvasási művelettel tölti a DORAPP aktuális `data/global-events.json` naptárát, és kizárólag osztrák, forráslinkkel rendelkező eseményeket mutat. 30 percenként újratölt, ha az oldal nyitva van.
-- Hálózati/CORS hiba esetén a `data/austria-events-snapshot.json` mentett, dátummal jelölt állapotát mutatja. Ezt a snapshotot időszakosan frissíteni kell; önmagában nem élő szinkron.
+- Hálózati/CORS hiba esetén a `data/austria-events-snapshot.json` mentett, dátummal jelölt állapotát mutatja. A meglévő napi hírszinkron a `scripts/refresh_austria_snapshot.py` forráskapuzott frissítésével karbantartja (tartalmi változáskor, illetve legalább háromnapos snapshotnál). Az eredeti forrás generálási időpontja és SHA-256 lenyomata megmarad; nem dátumozzuk újra a régi adatot. A friss élő és mentett naptár felső korhatára egyaránt hét nap. Ha egy még aktuális esemény eltűnik és a forrás, szervező, időpont alapján nincs azonos rekord, a kiadás felülvizsgálatra vár; önmagában nem élő szinkron.
 - A tagszervezethez rendelt esemény csak egyértelműen egyeztetett `organizerId` alapján látható, név alapján történő automatikus találgatás nélkül.
 - A profil- és naptároldalak meglévő számlálóit, legal/AI-Trust rétegeit nem módosítja a frissítés.
 

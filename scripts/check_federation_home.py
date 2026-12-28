@@ -8,6 +8,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
+from refresh_austria_snapshot import validate_snapshot
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://okoszisztema.kozpontiszovetseg.at/"
@@ -75,16 +76,7 @@ def main():
     assert sum(len(x["memberIds"]) for x in rows)==full["totalMemberAssociations"]
 
     snapshot=data("data/austria-events-snapshot.json")
-    assert snapshot["sourceRepository"]=="880rzz/DORAPP"
-    assert snapshot["country"]=="at"
-    assert snapshot["count"]==len(snapshot["events"])
-    assert len(snapshot["events"])>=40
-    assert all(x["country"]=="at" and x.get("id") and x.get("sourceUrl","").startswith("https://")
-               for x in snapshot["events"])
-    stamp=datetime.fromisoformat(snapshot["generatedAt"].replace("Z","+00:00"))
-    age=(datetime.now(timezone.utc)-stamp).total_seconds()
-    assert -12*3600 <= age <= 31*86400,"Calendar fallback requires source refresh (31-day CI limit)"
-    assert any(x["organizerId"]=="vipach" and x.get("endDate") for x in snapshot["events"])
+    validate_snapshot(snapshot, datetime.now(timezone.utc))
     calendar=read("member-calendar.js")
     assert "const ongoing=e=>" in calendar
     assert "federationOrgIds" in calendar

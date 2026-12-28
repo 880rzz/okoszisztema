@@ -20,13 +20,14 @@ const event = {
 const remote = [
   {...event, id:'mirrored', name:'Tükörpéldány', startDate:'2026-12-10T17:00:00Z'},
   {...event, id:'unique', name:'Csak élő forrásban', startDate:'2026-12-11T18:00:00+01:00'},
+  {...event, id:'ongoing-vipach', name:'Teszt folyamatban lévő kiállítás', organizerId:'vipach', sourceUrl:'https://example.org/exhibition', startDate:'2026-12-05', endDate:'2026-12-07'},
 ];
 const stamp = '2026-12-06T10:00:00Z';
 class TestDate extends Date {
   constructor(...args){ super(...(args.length?args:[stamp])); }
   static now(){ return Date.parse(stamp); }
 }
-const state = {outage:false,maxAge:'fresh',hasLocal:true};
+const state = {outage:false,maxAge:'fresh',hasLocal:true,liveStale:false};
 const list = {innerHTML:''};
 const health = {textContent:''};
 const empty = {};
@@ -45,9 +46,9 @@ vm.runInNewContext(script,{
     if (url==='member-event-map.json') return response(map);
     if (url==='data/member-event-sources.json') return response(read(url));
     if (url==='data/member-programs.json') return response({schemaVersion:1,sourceRepository:'880rzz/okoszisztema',programCandidates:[],verifiedEvents:state.hasLocal?[event]:[]});
-    if (url==='data/austria-events-snapshot.json') return response(state.maxAge==='fresh'?{generatedAt:stamp,events:remote}:{generatedAt:'2026-11-17T05:16:32Z',events:remote});
+    if (url==='data/austria-events-snapshot.json') return response({schemaVersion:1,sourceRepository:'880rzz/DORAPP',country:'at',count:remote.length,generatedAt:state.maxAge==='fresh'?stamp:'2026-11-17T05:16:32Z',events:remote});
     if (state.outage) throw Error('Unavailable');
-    return response({generatedAt:stamp,events:remote});
+    return response({schemaVersion:1,count:remote.length,generatedAt:state.liveStale?'2026-11-17T05:16:32Z':stamp,events:remote});
   }
 });
 (async()=>{
@@ -57,6 +58,11 @@ vm.runInNewContext(script,{
   assert.match(list.innerHTML,/Csak élő forrásban/);
   assert.doesNotMatch(list.innerHTML,/Tükörpéldány/);
   assert.match(health.textContent,/Friss DORAPP-forrás/);
+  assert.match(list.innerHTML,/Folyamatban/);
+  assert.match(list.innerHTML,/Teszt folyamatban lévő kiállítás/);
+  scope.value='members';await refresh();assert.doesNotMatch(list.innerHTML,/Teszt folyamatban lévő kiállítás/);
+  scope.value='federation';state.liveStale=true;await refresh();
+  assert.match(health.textContent,/Mentett naptáradat/);state.liveStale=false;
   assert.equal(calls.find(x=>x.url===diaspora).options.credentials,'omit');
   assert.equal(calls.find(x=>x.url===diaspora).options.referrerPolicy,'no-referrer');
 
