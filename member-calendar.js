@@ -30,6 +30,13 @@ async function request(url){
  try{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.events))throw Error('Invalid event payload');return j}
  finally{clearTimeout(timer)}
 }
+function freshPayload(payload, snapshot=false){
+ const timestamp=Date.parse(payload?.generatedAt||'');
+ if(payload?.schemaVersion!==1||!Array.isArray(payload.events)||payload.count!==payload.events.length||!Number.isFinite(timestamp)||Date.now()-timestamp>7*86400000||timestamp-Date.now()>12*3600000)throw Error('A naptár forrása régi vagy érvénytelen');
+ if(snapshot&&(payload.sourceRepository!=='880rzz/DORAPP'||payload.country!=='at'||payload.events.some(e=>!clean(e))))throw Error('Érvénytelen tartalék naptár');
+ const ids=new Set();for(const e of payload.events){const key=e?.country+'|'+e?.id;if(!e?.country||!e?.id||ids.has(key))throw Error('Érvénytelen eseményazonosító');ids.add(key);}
+ return payload;
+}
 async function load(){
  let payload=null,nextSource='';
  let nextCrosswalk={},nextMembers={},nextCandidates=[],nextVerified=[],nextMappingAvailable=false;
@@ -55,12 +62,9 @@ async function load(){
    nextMembers[row.memberId]={calendarSources:row.calendarSources,name:row.name};
   }
  }catch{nextMembers={}}
- for(const url of endpoints){try{payload=await request(url);nextSource='live';break}catch{ /* Separate optional source; continue with available data. */ }}
+ for(const url of endpoints){try{payload=freshPayload(await request(url));nextSource='live';break}catch{ /* Separate optional source; continue with available data. */ }}
  if(!payload){try{
-  const cached=await request(localRoot+'data/austria-events-snapshot.json');
-  const timestamp=Date.parse(cached.generatedAt||'');
-  if(!Number.isFinite(timestamp)||Date.now()-timestamp>7*86400000||timestamp-Date.now()>12*3600000)throw Error('A tartalék naptár régi vagy dátuma hibás');
-  payload=cached;nextSource='snapshot';
+  payload=freshPayload(await request(localRoot+'data/austria-events-snapshot.json'),true);nextSource='snapshot';
  }catch{ /* Separate optional source; continue with available data. */ }}
  // Refreshes are atomic: a failed request cannot retain old events or label them as live.
  events=[];
